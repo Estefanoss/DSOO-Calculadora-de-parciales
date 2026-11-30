@@ -21,7 +21,7 @@ public class GestorAcademicoGUI extends JFrame{
     public void createsContents(){
         JPanel Titulo =  new JPanel();
             JLabel nombreAPP = new JLabel("Bienvenido a AppCu, esperamos que este pasando un bonito dia...");
-            nombreAPP.setFont(new Font("Segoe UI",Font.BOLD,18));
+            nombreAPP.setFont(new Font("Segoe UI",Font.BOLD,20));
             nombreAPP.setForeground(Color.WHITE);
             Titulo.setBackground(new Color(27, 54, 93));
         Titulo.add(nombreAPP);
@@ -46,22 +46,23 @@ public class GestorAcademicoGUI extends JFrame{
                         JPanel ButtonCourse = new JPanel();
                             btnCurso = new JButton("Agregar Curso");
                             btnCurso.setBackground(new Color(197, 160, 89));
+                            btnCurso.setForeground(Color.BLACK);
                             btnCurso.addActionListener(new ActionListener() {
                                 public void actionPerformed(ActionEvent e){
                                     String nombre = txtCurso.getText().trim();
                                     String cFase = txtCantFase.getText().trim();
                                     if(gestor.getListaCursos().size()==12){
-                                        JOptionPane.showMessageDialog(GestorAcademicoGUI.this, "Se alcanzo el limite de cursos, elimine antes de agregar");
+                                        JOptionPane.showMessageDialog(GestorAcademicoGUI.this, "Se alcanzo el limite de cursos, elimine antes de agregar","Cursos",JOptionPane.INFORMATION_MESSAGE);
                                     }
                                     else{
                                         if(gestor.buscarCurso(nombre)!=null){
-                                            JOptionPane.showMessageDialog(GestorAcademicoGUI.this, "Este curso ya existe");
+                                            JOptionPane.showMessageDialog(GestorAcademicoGUI.this, "Este curso ya existe","Cursos",JOptionPane.INFORMATION_MESSAGE);
                                             txtCurso.setText("");
                                             txtCantFase.setText("");
                                         }
                                         else{
                                             if((nombre.isEmpty() || cFase.isEmpty())){
-                                                JOptionPane.showMessageDialog(GestorAcademicoGUI.this, "Completa todos los campos");
+                                                JOptionPane.showMessageDialog(GestorAcademicoGUI.this, "Completa todos los campos","Cursos",JOptionPane.INFORMATION_MESSAGE);
                                             }
                                             else{
                                                 int cantFase;
@@ -89,6 +90,7 @@ public class GestorAcademicoGUI extends JFrame{
                                     }
                                 }
                             });
+                            btnCurso.setFocusPainted(false);
                             ButtonCourse.add(btnCurso);
                     NewCourseElements.add(ButtonCourse);
                 NewCourse.add(NewCourseElements);
@@ -105,7 +107,7 @@ public class GestorAcademicoGUI extends JFrame{
                                 public void actionPerformed(ActionEvent e){
                                     String nombreCurso = (String) ComboCursos.getSelectedItem();
                                     if(nombreCurso.equals("Seleccione un curso")){
-                                        JOptionPane.showMessageDialog(GestorAcademicoGUI.this, "Seleccione un curso para poder eliminar");
+                                        JOptionPane.showMessageDialog(GestorAcademicoGUI.this, "Seleccione un curso para poder eliminar","Curso",JOptionPane.INFORMATION_MESSAGE);
                                         txtCurso.setText("");
                                         txtCantFase.setText("");
                                     }
@@ -120,6 +122,7 @@ public class GestorAcademicoGUI extends JFrame{
                                     }
                                 }
                             });
+                            btnEliminarCurso.setFocusPainted(false);
                             NewFaseComboBox.add(ComboCursos);
                             NewFaseComboBox.add(btnEliminarCurso);
                         NewFaseElements.add(NewFaseComboBox);
@@ -162,6 +165,7 @@ public class GestorAcademicoGUI extends JFrame{
                             btnFase = new JButton("Modificar Notas");
                             btnFase.setEnabled(false);
                             btnFase.setBackground(new Color(197, 160, 89));
+                            btnFase.setForeground(Color.BLACK);
                             btnFase.addActionListener(new ActionListener() {
                                 public void actionPerformed(ActionEvent e){
                                     int nFase;
@@ -202,15 +206,16 @@ public class GestorAcademicoGUI extends JFrame{
                                     }
                                 }
                             });
+                            btnFase.setFocusPainted(false);
                             ButtonFase.add(btnFase);
                     NewFaseElements.add(ButtonFase);
                 NewFase.add(NewFaseElements);
             MenuPanel.add(NewFase);
         LeftPanel.add(MenuPanel);
             JPanel CurrentStatus = new JPanel();
-                SummaryCourses = new JPanel(new GridLayout(0,4,10,15));
+                SummaryCourses = new JPanel(new GridLayout(0,4,20,20));
                 JLabel SummaryCoursesMensaje = new JLabel("Estado Actual de los Cursos del Semestre");
-                SummaryCoursesMensaje.setFont(new Font("SansSerif", Font.BOLD, 14));
+                SummaryCoursesMensaje.setFont(new Font("SansSerif", Font.BOLD, 16));
                 SummaryCoursesMensaje.setForeground(new Color(27, 54, 93));
             CurrentStatus.add(SummaryCoursesMensaje);
             CurrentStatus.add(SummaryCourses);
@@ -219,26 +224,27 @@ public class GestorAcademicoGUI extends JFrame{
         JPanel RightPanel = new JPanel();
             PanelCursos = new JPanel(new GridLayout(0,2,15,0));
             JLabel PanelCursosMensaje = new JLabel("Lista de Cursos del Semestre");
-            PanelCursosMensaje.setFont(new Font("SansSerif", Font.BOLD, 14));
+            PanelCursosMensaje.setFont(new Font("SansSerif", Font.BOLD, 16));
             PanelCursosMensaje.setForeground(new Color(27, 54, 93));
             JPanel btnArchivos= new JPanel();
                 btnGuardar = new JButton("Guardar");
                 btnGuardar.setBackground(new Color(197, 160, 89));
+                btnGuardar.setForeground(Color.BLACK);
                 btnGuardar.addActionListener(new ActionListener() {
                     public void actionPerformed(ActionEvent e){
                         String nombre = JOptionPane.showInputDialog(GestorAcademicoGUI.this, "Nombre con el que desea guardarlo");
                         if(nombre == null || nombre.equals("") || nombre.equals(" ")){
-                            JOptionPane.showMessageDialog(GestorAcademicoGUI.this,"No se guardo, ingrese un nombre","Guardar",JOptionPane.ERROR_MESSAGE);
+                            JOptionPane.showMessageDialog(GestorAcademicoGUI.this,"Nombre vacio, ingrese el nombre y vuelva a intentarlo","Guardar",JOptionPane.ERROR_MESSAGE);
                         }
                         else{
                             try(ObjectOutputStream ObjOut = new ObjectOutputStream(new FileOutputStream(nombre+".dat",false))){
-                            ObjOut.writeObject(gestor);
-                            ObjOut.close();
-                            JOptionPane.showMessageDialog(GestorAcademicoGUI.this, "Se guardo correctamente","Guardar",JOptionPane.INFORMATION_MESSAGE);
-                            gestor = new GestorAcademico();
-                        }catch(IOException a){
-                            JOptionPane.showMessageDialog(GestorAcademicoGUI.this, "Error","Guardado",JOptionPane.ERROR_MESSAGE);
-                        }
+                                ObjOut.writeObject(gestor);
+                                ObjOut.close();
+                                JOptionPane.showMessageDialog(GestorAcademicoGUI.this, "Se guardo correctamente","Guardar",JOptionPane.INFORMATION_MESSAGE);
+                                gestor = new GestorAcademico();
+                            }catch(IOException a){
+                                JOptionPane.showMessageDialog(GestorAcademicoGUI.this, "Error","Guardado",JOptionPane.ERROR_MESSAGE);
+                            }
                             actualizarCurrentStatus();
                             actualizarPanelCursos();
                             actualizarComboCursos();
@@ -249,11 +255,12 @@ public class GestorAcademicoGUI extends JFrame{
                 });
                 btnCargar = new JButton("Cargar");
                 btnCargar.setBackground(new Color(197, 160, 89));
+                btnCargar.setForeground(Color.BLACK);
                 btnCargar.addActionListener(new ActionListener(){
                     public void actionPerformed(ActionEvent e){
                         String nombre = JOptionPane.showInputDialog(GestorAcademicoGUI.this, "Nombre del archivo que va a cargar: ");
                         if(nombre == null||nombre.equals("") || nombre.equals(" ")){
-                            JOptionPane.showMessageDialog(GestorAcademicoGUI.this, "Ingrese un nombre para poder cargar","Cargar",JOptionPane.ERROR_MESSAGE);
+                            JOptionPane.showMessageDialog(GestorAcademicoGUI.this, "Nombre vacio, ingrese el nombre y vuelva a intentarlo","Cargar",JOptionPane.ERROR_MESSAGE);
                         }
                         else{
                             try{
@@ -266,7 +273,6 @@ public class GestorAcademicoGUI extends JFrame{
                                 else{
                                     NewFaseEnabled(false);
                                 }
-                                JOptionPane.showMessageDialog(GestorAcademicoGUI.this, "Se cargo correctamente","Cargar",JOptionPane.INFORMATION_MESSAGE);
                             }catch(IOException a){
                                 JOptionPane.showMessageDialog(GestorAcademicoGUI.this, "No se encontro el archivo","Cargar", JOptionPane.ERROR_MESSAGE);
                             }catch(ClassNotFoundException cls){
@@ -276,21 +282,23 @@ public class GestorAcademicoGUI extends JFrame{
                                 actualizarComboCursos();
                                 actualizarPanelCursos();
                                 actualizarCurrentStatus();
+                                JOptionPane.showMessageDialog(GestorAcademicoGUI.this, "Se cargo correctamente","Cargar",JOptionPane.INFORMATION_MESSAGE);
                             }
                         }
                     }
                 });
                 btnBorrar = new JButton("Borrar");
                 btnBorrar.setBackground(new Color(197, 160, 89));
+                btnBorrar.setForeground(Color.BLACK);
                 btnBorrar.addActionListener(new ActionListener() {
                     public void actionPerformed(ActionEvent e){
-                        String nombre = JOptionPane.showInputDialog(GestorAcademicoGUI.this, "Nombre del archivo que va a eliminar: ");
+                        String nombre = JOptionPane.showInputDialog(GestorAcademicoGUI.this, "Nombre del archivo que va a borrar: ");
                         if(nombre == null || nombre.equals("") || nombre.equals(" ")){
-                            JOptionPane.showMessageDialog(GestorAcademicoGUI.this, "Ingrese un nombre para poder eliminar","Borrar",JOptionPane.ERROR_MESSAGE);
+                            JOptionPane.showMessageDialog(GestorAcademicoGUI.this, "Nombre vacia, ingrese el nombre y vuelva a intentarlo","Borrar",JOptionPane.ERROR_MESSAGE);
                         }
                         else{
                             File archivo = new File(nombre+".dat");
-                            int respuesta = JOptionPane.showConfirmDialog(GestorAcademicoGUI.this, "Esta seguro??");
+                            int respuesta = JOptionPane.showConfirmDialog(GestorAcademicoGUI.this, "Esta seguro??, una vez confirmado no se podra recuperar el archivo","Borrar",JOptionPane.WARNING_MESSAGE);
                             if (respuesta == JOptionPane.YES_OPTION){
                                 archivo.delete();
                                 JOptionPane.showMessageDialog(GestorAcademicoGUI.this, "Se elimino correctamente del equipo","Borrar",JOptionPane.INFORMATION_MESSAGE);
@@ -298,6 +306,9 @@ public class GestorAcademicoGUI extends JFrame{
                         }
                     }
                 });
+            btnGuardar.setFocusPainted(false);
+            btnCargar.setFocusPainted(false);
+            btnBorrar.setFocusPainted(false);
             btnArchivos.add(btnGuardar);
             btnArchivos.add(btnCargar);
             btnArchivos.add(btnBorrar);
@@ -310,12 +321,15 @@ public class GestorAcademicoGUI extends JFrame{
     }
     private void actualizarPanelCursos(){
         PanelCursos.removeAll();
-        JPanel PanelCursoN = new JPanel(new GridLayout(0,1,10,0));
-        double valorNotaFinal = 0;
+        JPanel PanelCursoN = new JPanel(new GridLayout(0,1,5,0));
         for (Curso c : gestor.getListaCursos()) { 
             String nombre = c.getNombre();
             JLabel nombreLabel = new JLabel(nombre);
+            nombreLabel.setFont(new Font("SansSerif",Font.BOLD,14));
+            nombreLabel.setForeground(new Color(30, 58, 138));
             JLabel datosLabel = new JLabel("    (%) N.Fase  |  N.Parcial (%)  |  N.Continua (%)  |  Aporte de Fase");
+            datosLabel.setForeground(new Color(75, 85, 99));
+            datosLabel.setFont(new Font("SansSerif",Font.BOLD,12));
             PanelCursoN.add(nombreLabel);
             PanelCursoN.add(datosLabel);
             for(Fase f : c.getListaFases()){
@@ -326,20 +340,18 @@ public class GestorAcademicoGUI extends JFrame{
                 String textoPNC = (NC.getPeso() != 1) ? " "+String.valueOf(NC.getPeso()*100)+"%" : "?%";
                 String textoPNP = (NP.getPeso() != 1) ? " "+String.valueOf(NP.getPeso()*100)+"%" : "?%";
                 String textoAporteFase = f.calcularAporteTotal()+"pts"; 
-                valorNotaFinal += f.calcularAporteTotal();
                 int valorPT = ((NC.getPeso() != 1) ? (int) Math.round(NC.getPeso()*100) : 0) + ((NP.getPeso() != 1) ? (int) Math.round(NP.getPeso()*100): 0);
                 JLabel fLabel = new JLabel("    ("+((valorPT!=0)? valorPT:"?")+"%) Fase "  + f.getNumeroFase() + " |   " + textoNP+ " (" + textoPNP+")" + "   |   " + textoNC +" (" + textoPNC + ")"+"  |  "+ textoAporteFase );
                 fLabel.setFont(new Font("SansSerif", Font.PLAIN, 12));
-                fLabel.setForeground(new Color(20, 40, 80));
+                fLabel.setForeground(new Color(55, 65, 81));
                 PanelCursoN.add(fLabel);
                 PanelCursos.add(PanelCursoN);
             }
-            JLabel aporteLabel = new JLabel("   Nota Final Acumulada:  "+valorNotaFinal);
-            aporteLabel.setFont(new Font("SansSerif", Font.ITALIC+Font.BOLD, 12));
+            JLabel aporteLabel = new JLabel("    Nota Final Acumulada:  "+c.calcularPromedioPonderadoActual());
+            aporteLabel.setFont(new Font("SansSerif",Font.BOLD, 12));
             aporteLabel.setForeground(new Color(20, 40, 80));
-            PanelCursoN.add(aporteLabel);
+            
             PanelCursoN = new JPanel(new GridLayout(0,1,5,5));
-            valorNotaFinal=0;
         }
         PanelCursos.revalidate();
         PanelCursos.repaint();
@@ -360,37 +372,35 @@ public class GestorAcademicoGUI extends JFrame{
     private void actualizarCurrentStatus(){
         SummaryCourses.removeAll();
         JPanel PanelCursoN = new JPanel(new GridLayout(0,1,1,1));
-        double valorNotaFinal = 0;
+        double valorNotaFinal;
         for (Curso c : gestor.getListaCursos()) { 
+            valorNotaFinal = c.calcularPromedioPonderadoActual();
             String nombre = c.getNombre();
             JLabel nombreLabel = new JLabel(nombre);
+            nombreLabel.setForeground(new Color(30, 58, 138));
             PanelCursoN.add(nombreLabel);
-            for(Fase f : c.getListaFases()){ 
-                NotaContinua NC = f.getContinua();
-                valorNotaFinal += f.calcularAporteTotal();
-            }
-        
+    
             JLabel fLabel;
             if(valorNotaFinal<10.5 && ExamenSustitutorio.esElegible(c.getListaFases())){
-                fLabel = new JLabel("Desaprobado");
-                fLabel.setForeground(Color.RED);
+                fLabel = new JLabel("Desaprobado - Sustitutorio");
+                fLabel.setForeground(new Color(185, 28, 28));
             }
             else if(valorNotaFinal>10.5 && ExamenSustitutorio.esElegible(c.getListaFases())){
                 fLabel = new JLabel("Aprobado");
-                fLabel.setForeground(new Color(64, 224, 208));
+                fLabel.setForeground(new Color(21, 128, 61));
             }
             else{
                 fLabel = new JLabel("Esperando calificaciones");
+                fLabel.setForeground(new Color(107, 114, 128));
             }
             fLabel.setFont(new Font("SansSerif", Font.PLAIN, 12));
             PanelCursoN.add(fLabel);
             SummaryCourses.add(PanelCursoN);
-            JLabel aporteLabel = new JLabel("Nota Final Acumulada:  "+valorNotaFinal);
+            JLabel aporteLabel = new JLabel("Nota Final: "+valorNotaFinal);
             aporteLabel.setFont(new Font("SansSerif", Font.ITALIC+Font.BOLD, 12));
             aporteLabel.setForeground(new Color(20, 40, 80));
             PanelCursoN.add(aporteLabel);
             PanelCursoN = new JPanel(new GridLayout(0,1,5,5));
-            valorNotaFinal = 0;
         }
         SummaryCourses.revalidate();
         SummaryCourses.repaint();
@@ -409,8 +419,5 @@ public class GestorAcademicoGUI extends JFrame{
         txtPesoParcial.setText("");
         txtNotaContinua.setText("");
         txtPesoContinua.setText("");
-    }
-    public static void main(String[] args) {
-        new GestorAcademicoGUI();
     }
 }

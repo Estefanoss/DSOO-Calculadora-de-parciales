@@ -19,7 +19,7 @@ public class Curso implements Serializable{
         for (Fase f : fases) {
             suma += f.calcularAporteTotal();
         }
-        return suma;
+        return suma*100/100;
     }
 
     public double calcProyeccionAprobar(double puntajeObtenido) {
