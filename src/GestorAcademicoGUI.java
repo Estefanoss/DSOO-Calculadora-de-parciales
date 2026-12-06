@@ -45,7 +45,7 @@ public class GestorAcademicoGUI extends JFrame{
                             btnCurso.setForeground(Color.BLACK);
                             btnCurso.addActionListener(e -> {
                                     String nombre = txtCurso.getText().trim();
-                                    if(gestor.getListaCursos().size()==12 ){
+                                    if(gestor.getListaCursos().size()==14){
                                         JOptionPane.showMessageDialog(GestorAcademicoGUI.this, "Se alcanzo el limite de cursos, elimine antes de agregar","Cursos",JOptionPane.INFORMATION_MESSAGE);
                                     }
                                     else{
@@ -55,7 +55,7 @@ public class GestorAcademicoGUI extends JFrame{
                                         }
                                         else{
                                             if((nombre.isEmpty())){
-                                                JOptionPane.showMessageDialog(GestorAcademicoGUI.this, "Completa todos los campos","Cursos",JOptionPane.INFORMATION_MESSAGE);
+                                                JOptionPane.showMessageDialog(GestorAcademicoGUI.this, "Ingrese el nombre del curso","Cursos",JOptionPane.INFORMATION_MESSAGE);
                                             }
                                             else{
                                                 Curso curso = new Curso(nombre);
@@ -230,8 +230,9 @@ public class GestorAcademicoGUI extends JFrame{
             CurrentStatus.add(SummaryCoursesMensaje, BorderLayout.NORTH);
             CurrentStatus.add(scrollStatus, BorderLayout.CENTER);
         LeftPanel.add(CurrentStatus,BorderLayout.CENTER);
-        JPanel RightPanel = new JPanel();
+        JPanel RightPanel = new JPanel(new BorderLayout());
             PanelCursos = new JPanel(new GridLayout(0,2,15,5));
+            JScrollPane ScrollCursos = new JScrollPane(PanelCursos);
             JLabel PanelCursosMensaje = new JLabel("Lista de Cursos del Semestre");
             PanelCursosMensaje.setFont(new Font("SansSerif", Font.BOLD, 16));
             PanelCursosMensaje.setForeground(new Color(27, 54, 93));
@@ -240,50 +241,65 @@ public class GestorAcademicoGUI extends JFrame{
                 btnGuardar.setBackground(new Color(197, 160, 89));
                 btnGuardar.setForeground(Color.BLACK);
                 btnGuardar.addActionListener(e -> {
-                        String nombre = JOptionPane.showInputDialog(GestorAcademicoGUI.this, "Nombre con el que desea guardarlo");
-                        if((nombre == null || nombre.equals("") || nombre.equals(" "))){
-                            JOptionPane.showMessageDialog(GestorAcademicoGUI.this,"Nombre vacio, ingrese el nombre y vuelva a intentarlo","Guardar",JOptionPane.ERROR_MESSAGE);
-                        }
-                        else{
-                            try{
-                                gestor.setNombre(nombre);
-                                GestorArchivos.guardar(nombre, gestor);
-                            }catch(IOException a){
-                                JOptionPane.showMessageDialog(GestorAcademicoGUI.this, "Error al guardar "+a.getMessage(),"Guardado",JOptionPane.ERROR_MESSAGE);
+                        JPanel panel= new JPanel(new GridLayout(0,1,0,5));
+                        JLabel lNombre = new JLabel("Ingrese el nombre del archivo: ");
+                        JTextField txtNombre = new JTextField(15);
+                        panel.add(lNombre);
+                        panel.add(txtNombre);  
+                        int opcion = JOptionPane.showConfirmDialog(GestorAcademicoGUI.this,panel,"Guardar",JOptionPane.OK_CANCEL_OPTION,JOptionPane.PLAIN_MESSAGE);
+                        if(opcion == JOptionPane.OK_OPTION){
+                            String nombre = txtNombre.getText();
+                            if((nombre == null || nombre.equals("") || nombre.equals(" "))){
+                                JOptionPane.showMessageDialog(GestorAcademicoGUI.this,"Nombre vacio, ingrese el nombre y vuelva a intentarlo","Guardar",JOptionPane.ERROR_MESSAGE);
                             }
-                            finally{
-                                gestor = new GestorAcademico();
-                                JOptionPane.showMessageDialog(GestorAcademicoGUI.this, "Se guardo correctamente","Guardar",JOptionPane.INFORMATION_MESSAGE);
+                            else{
+                                try{
+                                    gestor.setNombre(nombre);
+                                    GestorArchivos.guardar(nombre, gestor);
+                                }catch(IOException a){
+                                    JOptionPane.showMessageDialog(GestorAcademicoGUI.this, "Error al guardar "+a.getMessage(),"Guardado",JOptionPane.ERROR_MESSAGE);
+                                }
+                                finally{
+                                    gestor = new GestorAcademico();
+                                    JOptionPane.showMessageDialog(GestorAcademicoGUI.this, "Se guardo correctamente","Guardar",JOptionPane.INFORMATION_MESSAGE);
+                                }
+                                actualizarInterfaz();
+                                NewFaseEnabled(false);
                             }
-                            actualizarInterfaz();
-                            NewFaseEnabled(false);
                         }
-                        
                     }
                 );
                 btnCargar = new JButton("Cargar");
                 btnCargar.setBackground(new Color(197, 160, 89));
                 btnCargar.setForeground(Color.BLACK);
                 btnCargar.addActionListener(e -> {
-                        String nombre = JOptionPane.showInputDialog(GestorAcademicoGUI.this, "Nombre del archivo que va a cargar: ");
-                        if(nombre == null||nombre.trim().isEmpty()){
-                            JOptionPane.showMessageDialog(GestorAcademicoGUI.this, "Nombre vacio, ingrese el nombre y vuelva a intentarlo","Cargar",JOptionPane.ERROR_MESSAGE);
-                        }
-                        else{
-                            try{
-                                gestor = GestorArchivos.cargar(nombre.trim());
-                                if(!gestor.getListaCursos().isEmpty()){
-                                    NewFaseEnabled(true);
+                        JPanel panel= new JPanel(new GridLayout(0,1,0,5));
+                        JLabel lNombre = new JLabel("Ingrese el nombre del archivo: ");
+                        JTextField txtNombre = new JTextField(15);
+                        panel.add(lNombre);
+                        panel.add(txtNombre);  
+                        int opcion = JOptionPane.showConfirmDialog(GestorAcademicoGUI.this,panel,"Cargar",JOptionPane.OK_CANCEL_OPTION,JOptionPane.PLAIN_MESSAGE);
+                        if (opcion == JOptionPane.OK_OPTION){
+                            String nombre = txtNombre.getText();
+                            if(nombre == null||nombre.trim().isEmpty()){
+                                JOptionPane.showConfirmDialog(GestorAcademicoGUI.this, "Nombre vacio, ingrese el nombre y vuelva a intentarlo","Cargar",JOptionPane.ERROR_MESSAGE);
+                            }
+                            else{
+                                try{
+                                    gestor = GestorArchivos.cargar(nombre.trim());
+                                    if(!gestor.getListaCursos().isEmpty()){
+                                        NewFaseEnabled(true);
+                                    }
+                                    else{
+                                        NewFaseEnabled(false);
+                                    }
+                                    actualizarInterfaz();
+                                    JOptionPane.showMessageDialog(GestorAcademicoGUI.this, "Se cargo correctamente","Cargar",JOptionPane.INFORMATION_MESSAGE);
+                                }catch(IOException a){
+                                    JOptionPane.showMessageDialog(GestorAcademicoGUI.this, "No se encontro el archivo","Cargar", JOptionPane.ERROR_MESSAGE);
+                                }catch(ClassNotFoundException cls){
+                                    System.out.println("Clase GestorAcademico Inexistente");
                                 }
-                                else{
-                                    NewFaseEnabled(false);
-                                }
-                                actualizarInterfaz();
-                                JOptionPane.showMessageDialog(GestorAcademicoGUI.this, "Se cargo correctamente","Cargar",JOptionPane.INFORMATION_MESSAGE);
-                            }catch(IOException a){
-                                JOptionPane.showMessageDialog(GestorAcademicoGUI.this, "No se encontro el archivo","Cargar", JOptionPane.ERROR_MESSAGE);
-                            }catch(ClassNotFoundException cls){
-                                System.out.println("Clase GestorAcademico Inexistente");
                             }
                         }
                     }
@@ -292,24 +308,32 @@ public class GestorAcademicoGUI extends JFrame{
                 btnBorrar.setBackground(new Color(197, 160, 89));
                 btnBorrar.setForeground(Color.BLACK);
                 btnBorrar.addActionListener(e -> {
-                        String nombre = JOptionPane.showInputDialog(GestorAcademicoGUI.this, "Nombre del archivo que va a borrar: ");
-                        if (nombre == null || nombre.trim().isEmpty()) {
-                            JOptionPane.showMessageDialog(GestorAcademicoGUI.this,"Nombre vacio, ingrese el nombre y vuelva a intentarlo", "Borrar", JOptionPane.ERROR_MESSAGE);
-                        } else if (!GestorArchivos.existe(nombre.trim())) {
-                            JOptionPane.showMessageDialog(GestorAcademicoGUI.this,"No se encontro el archivo", "Borrar", JOptionPane.ERROR_MESSAGE);
-                        } else {
-                            int respuesta = JOptionPane.showConfirmDialog(GestorAcademicoGUI.this,"Esta seguro?, una vez confirmado no se podra recuperar el archivo", "Borrar", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
-                            if (respuesta == JOptionPane.YES_OPTION) {
-                                try {
-                                    if (GestorArchivos.borrar(nombre.trim())) {
-                                        JOptionPane.showMessageDialog(GestorAcademicoGUI.this,"Se elimino correctamente del equipo", "Borrar", JOptionPane.INFORMATION_MESSAGE);
-                                        if(gestor.getNombre().equals(nombre)){
-                                            gestor = new GestorAcademico();
-                                            actualizarInterfaz();
+                        JPanel panel= new JPanel(new GridLayout(0,1,0,5));
+                        JLabel lNombre = new JLabel("Ingrese el nombre del archivo: ");
+                        JTextField txtNombre = new JTextField(15);
+                        panel.add(lNombre);
+                        panel.add(txtNombre);  
+                        int opcion = JOptionPane.showConfirmDialog(GestorAcademicoGUI.this,panel,"Borrar",JOptionPane.OK_CANCEL_OPTION,JOptionPane.PLAIN_MESSAGE);
+                        if (opcion == JOptionPane.OK_OPTION){
+                            String nombre = txtNombre.getText();
+                            if (nombre == null || nombre.trim().isEmpty()) {
+                                JOptionPane.showMessageDialog(GestorAcademicoGUI.this,"Nombre vacio, ingrese el nombre y vuelva a intentarlo", "Borrar", JOptionPane.ERROR_MESSAGE);
+                            } else if (!GestorArchivos.existe(nombre.trim())) {
+                                JOptionPane.showMessageDialog(GestorAcademicoGUI.this,"No se encontro el archivo", "Borrar", JOptionPane.ERROR_MESSAGE);
+                            } else {
+                                int respuesta = JOptionPane.showConfirmDialog(GestorAcademicoGUI.this,"Esta seguro?, una vez confirmado no se podra recuperar el archivo", "Borrar", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+                                if (respuesta == JOptionPane.YES_OPTION) {
+                                    try {
+                                        if (GestorArchivos.borrar(nombre.trim())) {
+                                            JOptionPane.showMessageDialog(GestorAcademicoGUI.this,"Se elimino correctamente del equipo", "Borrar", JOptionPane.INFORMATION_MESSAGE);
+                                            if(gestor.getNombre().equals(nombre)){
+                                                gestor = new GestorAcademico();
+                                                actualizarInterfaz();
+                                            }
                                         }
+                                    } catch (IOException ex) {
+                                        JOptionPane.showMessageDialog(GestorAcademicoGUI.this,"No se pudo eliminar el archivo: " + ex.getMessage(), "Borrar", JOptionPane.ERROR_MESSAGE);
                                     }
-                                } catch (IOException ex) {
-                                    JOptionPane.showMessageDialog(GestorAcademicoGUI.this,"No se pudo eliminar el archivo: " + ex.getMessage(), "Borrar", JOptionPane.ERROR_MESSAGE);
                                 }
                             }
                         }
@@ -329,36 +353,34 @@ public class GestorAcademicoGUI extends JFrame{
                             return;
                         }
 
-                        // 1. Creamos los combos con los datos de la BD y semestres exactos del 1 al 10
+
                         JComboBox<String> comboEscuelas = new JComboBox<>(escuelas.toArray(new String[0]));
                         Integer[] semestres = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
                         JComboBox<Integer> comboSemestres = new JComboBox<>(semestres);
 
-                        // 2. Armamos el panel de la ventana emergente
                         JPanel panel = new JPanel(new GridLayout(2, 2, 10, 10));
                         panel.add(new JLabel("Escuela Profesional:"));
                         panel.add(comboEscuelas);
                         panel.add(new JLabel("Semestre:"));
                         panel.add(comboSemestres);
-
-                        // 3. Mostramos la ventana y esperamos a que el usuario presione OK
-                        int opcion = JOptionPane.showConfirmDialog(
-                                this,
-                                panel,
-                                "Seleccionar Escuela y Semestre",
-                                JOptionPane.OK_CANCEL_OPTION,
-                                JOptionPane.PLAIN_MESSAGE
-                        );
-
-                        // 4. Si aceptó, obtenemos el ArrayList de asignaturas
+                        int opcion = JOptionPane.showConfirmDialog( this,panel,"Seleccionar Escuela y Semestre",JOptionPane.OK_CANCEL_OPTION,JOptionPane.PLAIN_MESSAGE);
                         if (opcion == JOptionPane.OK_OPTION) {
                             String escuelaSeleccionada = (String) comboEscuelas.getSelectedItem();
                             int semestreSeleccionado = (Integer) comboSemestres.getSelectedItem();
                             ArrayList<String> nombresCursos = dao.obtenerPorSemestre(escuelaSeleccionada, semestreSeleccionado);
                             gestor = new GestorAcademico();
                             for(int i=0;i<nombresCursos.size();i++){
-                                gestor.agregarCurso(new Curso(nombresCursos.get(i)));
+                                Curso curso = new Curso(nombresCursos.get(i));
+                                for (int j=0;j<3;j++){
+                                    curso.agregarFase(new Fase(j+1, new NotaContinua(1,-1),new ExamenParcial(j+1,1,-1)));
+                                }
+                                gestor.agregarCurso(curso);
+                                txtCurso.setText("");
+                                if(!gestor.getListaCursos().isEmpty()){
+                                    NewFaseEnabled(true);
+                                }
                             }
+                            actualizarInterfaz();
                         }
                 });
             btnGuardar.setFocusPainted(false);
@@ -368,9 +390,9 @@ public class GestorAcademicoGUI extends JFrame{
             btnArchivos.add(btnCargar);
             btnArchivos.add(btnBorrar);
             btnArchivos.add(btnBuscar);
-        RightPanel.add(PanelCursosMensaje);
-        RightPanel.add(PanelCursos);
-        RightPanel.add(btnArchivos);
+        RightPanel.add(PanelCursosMensaje,BorderLayout.NORTH);
+        RightPanel.add(ScrollCursos,BorderLayout.CENTER);
+        RightPanel.add(btnArchivos,BorderLayout.SOUTH);
         Body.add(LeftPanel);
         Body.add(RightPanel);
         add(Body,BorderLayout.CENTER);

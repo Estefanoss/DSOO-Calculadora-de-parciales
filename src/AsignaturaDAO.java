@@ -15,6 +15,7 @@ public class AsignaturaDAO {
 
 
     public ArrayList<String> obtenerPorSemestre(String escuelaProfesional, int semestre) {
+        escuelaProfesional = escuelaProfesional.replace(" ", "_").toLowerCase();
         validarNombreTabla(escuelaProfesional);
 
         ArrayList<String> asignaturas = new ArrayList<>();
@@ -48,7 +49,7 @@ public class AsignaturaDAO {
             ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
-                escuelas.add(rs.getString("table_name"));
+                escuelas.add(rs.getString("table_name").replace("_", " ").toUpperCase());
             }
         } catch (SQLException e) {
             System.err.println("Error al obtener las escuelas profesionales: " + e.getMessage());
