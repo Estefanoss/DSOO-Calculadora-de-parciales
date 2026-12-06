@@ -9,13 +9,13 @@ public class Fase implements Serializable{
         this.numeroFase = numeroFase;
         this.continua = continua;
         this.examen = examen;
-        if(continua.getNota() !=-1 && examen.getNota() != -1 && continua.getPeso() !=1 && examen.getPeso()!=1)
-            this.cerrada = true;
-        else
-            this.cerrada = false;
+        this.cerrada = continua.getNota() != -1 && examen.getNota() != -1 && continua.getPeso() != 1 && examen.getPeso() != 1;
     }
     public double calcularAporteTotal() {
         return continua.calcularAporteFase() + examen.calcularAporteFase();
+    }
+    public void verificarFase(){
+        this.cerrada = continua.getNota() != -1 && examen.getNota() != -1 && continua.getPeso() != 1 && examen.getPeso() != 1;
     }
     public int getNumeroFase() { return numeroFase; }
     public NotaContinua getContinua() { return continua; }
