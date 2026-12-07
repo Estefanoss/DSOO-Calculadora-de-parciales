@@ -10,6 +10,7 @@ public class GestorAcademicoGUI extends JFrame{
     private JComboBox<String> ComboCursos;
     private GestorAcademico gestor = new GestorAcademico();
     public GestorAcademicoGUI(){
+        setIconImage(new ImageIcon(getClass().getResource("/img/icono.jpg")).getImage());
         setSize(Toolkit.getDefaultToolkit().getScreenSize());
         setLocationRelativeTo(null);
         setTitle("AppCu");
@@ -19,12 +20,16 @@ public class GestorAcademicoGUI extends JFrame{
         setVisible(true);
     }  
     private void createsContents(){
-        JPanel Titulo =  new JPanel();
-            JLabel nombreAPP = new JLabel("Bienvenido a AppCU, esperamos que este pasando un bonito dia...");
+        JPanel Titulo =  new JPanel(new BorderLayout());
+            JLabel nombreAPP = new JLabel("Bienvenido a AppCU, esperamos que este pasando un bonito dia...",SwingConstants.CENTER);
             nombreAPP.setFont(new Font("Segoe UI",Font.BOLD,20));
             nombreAPP.setForeground(Color.WHITE);
+            JLabel Advertencia = new JLabel("Prohibido su venta",SwingConstants.CENTER);
+            Advertencia.setFont(new Font("Segoe UI",Font.BOLD,16));
+            Advertencia.setForeground(Color.RED);
             Titulo.setBackground(new Color(27, 54, 93));
-        Titulo.add(nombreAPP);
+        Titulo.add(nombreAPP,BorderLayout.NORTH);
+        Titulo.add(Advertencia,BorderLayout.SOUTH);
         add(Titulo,BorderLayout.NORTH);
         JPanel Body = new JPanel(new GridLayout(1,2));
         JPanel LeftPanel = new JPanel(new BorderLayout());
@@ -37,15 +42,17 @@ public class GestorAcademicoGUI extends JFrame{
                             NewCourseName.add(Curso);
                         JPanel NewCourseTXT = new JPanel();
                             txtCurso = new JTextField(20);
+                            txtCurso.setFont(new Font(txtCurso.getFont().getName(),txtCurso.getFont().getStyle(),txtCurso.getFont().getSize()+2));
                             NewCourseTXT.add(txtCurso);
                     NewCourseElements.add(NewCourseName);
                     NewCourseElements.add(NewCourseTXT);
                         JPanel ButtonCourse = new JPanel();
                             btnCurso = new JButton("Agregar Curso");
+                            btnCurso.setFont(new Font(btnCurso.getFont().getName(),btnCurso.getFont().getStyle(),btnCurso.getFont().getSize()+2));
                             btnCurso.setBackground(new Color(197, 160, 89));
                             btnCurso.setForeground(Color.BLACK);
                             btnCurso.addActionListener(e -> {
-                                    String nombre = txtCurso.getText().trim();
+                                    String nombre = txtCurso.getText().trim().toUpperCase();
                                     if(gestor.getListaCursos().size()>=14){
                                         JOptionPane.showMessageDialog(GestorAcademicoGUI.this, "Se alcanzo el límite de cursos, elimine antes de agregar","Cursos",JOptionPane.INFORMATION_MESSAGE);
                                     }
@@ -85,10 +92,12 @@ public class GestorAcademicoGUI extends JFrame{
                     JPanel NewFaseElements = new JPanel(new GridLayout(7,1));
                         JPanel NewFaseComboBox = new JPanel();
                             ComboCursos = new JComboBox<>();
+                            ComboCursos.setFont(new Font(ComboCursos.getFont().getName(),ComboCursos.getFont().getStyle(),ComboCursos.getFont().getSize()+2));
                             int altoPorDefecto = (int)ComboCursos.getPreferredSize().getHeight();
                             ComboCursos.setPreferredSize(new Dimension(300,altoPorDefecto));
                             ComboCursos.setEnabled(false);
                             btnEliminarCurso = new JButton("Eliminar");
+                            btnEliminarCurso.setFont(new Font(btnEliminarCurso.getFont().getName(),btnEliminarCurso.getFont().getStyle(),btnEliminarCurso.getFont().getSize()+2));
                             btnEliminarCurso.setEnabled(false);
                             btnEliminarCurso.addActionListener(e->{
                                     String nombreCurso = (String) ComboCursos.getSelectedItem();
@@ -109,42 +118,53 @@ public class GestorAcademicoGUI extends JFrame{
                             NewFaseComboBox.add(btnEliminarCurso);
                         NewFaseElements.add(NewFaseComboBox);
                         JPanel NewFaseNum = new JPanel();   
-                            Fase = new JLabel("N. de la fase:   ");
+                            Fase = new JLabel("N. de la fase:  ");
+                            Fase.setFont(new Font(Fase.getFont().getName(),Fase.getFont().getStyle(),Fase.getFont().getSize()+2));
                             txtNumFase = new JTextField(5);
+                            txtNumFase.setFont(new Font(txtNumFase.getFont().getName(),txtNumFase.getFont().getStyle(),txtNumFase.getFont().getSize()+2));
                             txtNumFase.setEditable(false);
                             NewFaseNum.add(Fase);
                             NewFaseNum.add(txtNumFase);
                         NewFaseElements.add(NewFaseNum);
                         JPanel NewFaseNotaParcial = new JPanel();
                             NotaParcial = new JLabel("Nota Parcial:   ");
+                            NotaParcial.setFont(new Font(NotaParcial.getFont().getName(),NotaParcial.getFont().getStyle(),NotaParcial.getFont().getSize()+2));
                             txtNotaParcial = new JTextField(5);
+                            txtNotaParcial.setFont(new Font(txtNotaParcial.getFont().getName(),txtNotaParcial.getFont().getStyle(),txtNotaParcial.getFont().getSize()+2));
                             txtNotaParcial.setEditable(false);
                             NewFaseNotaParcial.add(NotaParcial);
                             NewFaseNotaParcial.add(txtNotaParcial);
                         NewFaseElements.add(NewFaseNotaParcial);
                         JPanel NewFasePesoParcial = new JPanel();
                             PesoParcial = new JLabel("Peso Parcial:   ");
+                            PesoParcial.setFont(new Font(PesoParcial.getFont().getName(),PesoParcial.getFont().getStyle(),PesoParcial.getFont().getSize()+2));
                             txtPesoParcial = new JTextField(5);
+                            txtPesoParcial.setFont(new Font(txtPesoParcial.getFont().getName(),txtPesoParcial.getFont().getStyle(),txtPesoParcial.getFont().getSize()+2));
                             txtPesoParcial.setEditable(false);
                             NewFasePesoParcial.add(PesoParcial);
                             NewFasePesoParcial.add(txtPesoParcial);
                         NewFaseElements.add(NewFasePesoParcial);
                         JPanel NewFaseNotaContinua = new JPanel();
                             NotaContinua = new JLabel("Nota Continua:");
+                            NotaContinua.setFont(new Font(NotaContinua.getFont().getName(),NotaContinua.getFont().getStyle(),NotaContinua.getFont().getSize()+2));
                             txtNotaContinua = new JTextField(5);
+                            txtNotaContinua.setFont(new Font(txtNotaContinua.getFont().getName(),txtNotaContinua.getFont().getStyle(),txtNotaContinua.getFont().getSize()+2));
                             txtNotaContinua.setEditable(false);
                             NewFaseNotaContinua.add(NotaContinua);
                             NewFaseNotaContinua.add(txtNotaContinua);
                         NewFaseElements.add(NewFaseNotaContinua);
                         JPanel NewFasePesoContinua = new JPanel();
                             PesoContinua = new JLabel("Peso Continua:"); 
+                            PesoContinua.setFont(new Font(PesoContinua.getFont().getName(),PesoContinua.getFont().getStyle(),PesoContinua.getFont().getSize()+2));
                             txtPesoContinua = new JTextField(5);
+                            txtPesoContinua.setFont(new Font(txtPesoContinua.getFont().getName(),txtPesoContinua.getFont().getStyle(),txtPesoContinua.getFont().getSize()+2));
                             txtPesoContinua.setEditable(false);
                             NewFasePesoContinua.add(PesoContinua);
                             NewFasePesoContinua.add(txtPesoContinua);
                         NewFaseElements.add(NewFasePesoContinua);
                         JPanel ButtonFase = new JPanel();
                             btnFase = new JButton("Registrar / Modificar Nota(s)");
+                            btnFase.setFont(new Font(btnFase.getFont().getName(),btnFase.getFont().getStyle(),btnFase.getFont().getSize()+2));
                             btnFase.setEnabled(false);
                             btnFase.setBackground(new Color(197, 160, 89));
                             btnFase.setForeground(Color.BLACK);
@@ -246,12 +266,15 @@ public class GestorAcademicoGUI extends JFrame{
             PanelCursosMensaje.setForeground(new Color(27, 54, 93));
             JPanel btnArchivos= new JPanel();
                 btnGuardar = new JButton("Guardar");
+                btnGuardar.setFont(new Font(btnGuardar.getFont().getName(),btnGuardar.getFont().getStyle(),btnGuardar.getFont().getSize()+2));
                 btnGuardar.setBackground(new Color(197, 160, 89));
                 btnGuardar.setForeground(Color.BLACK);
                 btnGuardar.addActionListener(e -> {
                         JPanel panel= new JPanel(new GridLayout(0,1,0,5));
                         JLabel lNombre = new JLabel("Ingrese el nombre del archivo: ");
+                        lNombre.setFont(new Font(lNombre.getFont().getName(),lNombre.getFont().getStyle(),lNombre.getFont().getSize()+2));
                         JTextField txtNombre = new JTextField(15);
+                        txtNombre.setFont(new Font(txtNombre.getFont().getName(),txtNombre.getFont().getStyle(),txtNombre.getFont().getSize()+2));
                         panel.add(lNombre);
                         panel.add(txtNombre);  
                         int opcion = JOptionPane.showConfirmDialog(GestorAcademicoGUI.this,panel,"Guardar",JOptionPane.OK_CANCEL_OPTION,JOptionPane.PLAIN_MESSAGE);
@@ -278,12 +301,15 @@ public class GestorAcademicoGUI extends JFrame{
                     }
                 );
                 btnCargar = new JButton("Cargar");
+                btnCargar.setFont(new Font(btnCargar.getFont().getName(),btnCargar.getFont().getStyle(),btnCargar.getFont().getSize()+2));
                 btnCargar.setBackground(new Color(197, 160, 89));
                 btnCargar.setForeground(Color.BLACK);
                 btnCargar.addActionListener(e -> {
                         JPanel panel= new JPanel(new GridLayout(0,1,0,5));
                         JLabel lNombre = new JLabel("Ingrese el nombre del archivo: ");
+                        lNombre.setFont(new Font(lNombre.getFont().getName(),lNombre.getFont().getStyle(),lNombre.getFont().getSize()+2));
                         JTextField txtNombre = new JTextField(15);
+                        txtNombre.setFont(new Font(txtNombre.getFont().getName(),txtNombre.getFont().getStyle(),txtNombre.getFont().getSize()+2));
                         panel.add(lNombre);
                         panel.add(txtNombre);  
                         int opcion = JOptionPane.showConfirmDialog(GestorAcademicoGUI.this,panel,"Cargar",JOptionPane.OK_CANCEL_OPTION,JOptionPane.PLAIN_MESSAGE);
@@ -313,12 +339,15 @@ public class GestorAcademicoGUI extends JFrame{
                     }
                 );
                 btnBorrar = new JButton("Borrar");
+                btnBorrar.setFont(new Font(btnBorrar.getFont().getName(),btnBorrar.getFont().getStyle(),btnBorrar.getFont().getSize()+2));
                 btnBorrar.setBackground(new Color(197, 160, 89));
                 btnBorrar.setForeground(Color.BLACK);
                 btnBorrar.addActionListener(e -> {
                         JPanel panel= new JPanel(new GridLayout(0,1,0,5));
                         JLabel lNombre = new JLabel("Ingrese el nombre del archivo: ");
+                        lNombre.setFont(new Font(lNombre.getFont().getName(),lNombre.getFont().getStyle(),lNombre.getFont().getSize()+2));
                         JTextField txtNombre = new JTextField(15);
+                        txtNombre.setFont(new Font(txtNombre.getFont().getName(),txtNombre.getFont().getStyle(),txtNombre.getFont().getSize()+2));
                         panel.add(lNombre);
                         panel.add(txtNombre);  
                         int opcion = JOptionPane.showConfirmDialog(GestorAcademicoGUI.this,panel,"Borrar",JOptionPane.OK_CANCEL_OPTION,JOptionPane.PLAIN_MESSAGE);
@@ -334,7 +363,7 @@ public class GestorAcademicoGUI extends JFrame{
                                     try {
                                         if (GestorArchivos.borrar(nombre.trim())) {
                                             JOptionPane.showMessageDialog(GestorAcademicoGUI.this,"Se elimino correctamente del equipo", "Borrar", JOptionPane.INFORMATION_MESSAGE);
-                                            if(gestor.getNombre().equals(nombre)){
+                                            if(gestor.getNombre().toUpperCase().equals(nombre.toUpperCase())){
                                                 gestor = new GestorAcademico();
                                                 actualizarInterfaz();
                                             }
@@ -347,6 +376,7 @@ public class GestorAcademicoGUI extends JFrame{
                         }
                     });
                 btnBuscar = new JButton("Buscar");
+                btnBuscar.setFont(new Font(btnBuscar.getFont().getName(),btnBuscar.getFont().getStyle(),btnBuscar.getFont().getSize()+2));
                 btnBuscar.setBackground(new Color(197, 160, 89));
                 btnBuscar.setForeground(Color.BLACK);
                 btnBuscar.addActionListener(e -> {
@@ -363,13 +393,18 @@ public class GestorAcademicoGUI extends JFrame{
 
 
                         JComboBox<String> comboEscuelas = new JComboBox<>(escuelas.toArray(new String[0]));
+                        comboEscuelas.setFont(new Font(comboEscuelas.getFont().getName(),comboEscuelas.getFont().getStyle(),comboEscuelas.getFont().getSize()+2));
                         Integer[] semestres = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
                         JComboBox<Integer> comboSemestres = new JComboBox<>(semestres);
-
+                        comboSemestres.setFont(new Font(comboSemestres.getFont().getName(),comboSemestres.getFont().getStyle(),comboSemestres.getFont().getSize()+2));
                         JPanel panel = new JPanel(new GridLayout(2, 2, 10, 10));
-                        panel.add(new JLabel("Escuela Profesional:"));
+                        JLabel Escuela = new JLabel("Escuela Profesional:");
+                        Escuela.setFont(new Font(Escuela.getFont().getName(),Escuela.getFont().getStyle(),Escuela.getFont().getSize()+2));
+                        panel.add(Escuela);
                         panel.add(comboEscuelas);
-                        panel.add(new JLabel("Semestre:"));
+                        JLabel Semestre = new JLabel("Semestre:");
+                        Semestre.setFont(new Font(Semestre.getFont().getName(),Semestre.getFont().getStyle(),Semestre.getFont().getSize()+2));
+                        panel.add(Semestre);
                         panel.add(comboSemestres);
                         int opcion = JOptionPane.showConfirmDialog(GestorAcademicoGUI.this,panel,"Seleccionar Escuela y Semestre",JOptionPane.OK_CANCEL_OPTION,JOptionPane.PLAIN_MESSAGE);
                         if (opcion == JOptionPane.OK_OPTION) {

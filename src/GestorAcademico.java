@@ -2,7 +2,7 @@ import java.io.Serializable;
 import java.util.ArrayList;
 public class GestorAcademico implements Serializable{
     private final ArrayList<Curso> listaCursos = new ArrayList<>();
-    private String nombreArchivo;
+    private String nombreArchivo="GestorAcademicoBASE";
     public GestorAcademico() {}
     public void agregarCurso(Curso curso) {
         this.listaCursos.add(curso);
